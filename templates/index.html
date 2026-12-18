@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskMind | Intelligent Task Manager</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">🧠 TaskMind</div>
+            <p>Think smarter. Work better. Achieve more.</p>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome to TaskMind!</h1>
+            <p>Your personal intelligent task management assistant.</p>
+        </section>
+
+        <!-- Dashboard Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>📋 Pending Tasks</h3>
+                <h2>{{ pending }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>✅ Completed Tasks</h3>
+                <h2>{{ completed }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>📊 Total Tasks</h3>
+                <h2>{{ pending + completed }}</h2>
+            </div>
+
+        </section>
+
+        <!-- AI Recommendation -->
+
+        <section class="ai-card">
+
+            <h2>🤖 AI Agent Recommendation</h2>
+
+            {% if not recommendation %}
+
+                <p>{{ recommendation }}</p>
+
+            {% else %}
+
+                <p>Your next recommended task is:</p>
+                <h3>{{ recommendation }}</h3>
+
+                <small>
+                   🧠 Why this task?
+                   <br>
+                   {{ explanation }}
+                </small>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Add Task -->
+
+        <section class="form-card">
+
+            <h2>➕ Add New Task</h2>
+
+            <form action="/add" method="POST">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter your task name"
+                    required
+                >
+
+                <label>Deadline</label>
+
+                <input
+                    type="date"
+                    name="deadline"
+                    required
+                >
+
+                <label>Importance</label>
+
+                <select name="importance" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+
+            </form>
+
+        </section>
+
+        <!-- Task List -->
+
+        <section class="tasks-section">
+
+            <h2>📝 Your Tasks</h2>
+
+            {% if tasks %}
+
+                {% for task in tasks %}
+
+                    <div class="task-card">
+
+                        <div class="task-info">
+
+                            <h3>{{ task.title }}</h3>
+
+                            <p>📅 Deadline: {{ task.deadline }}</p>
+
+                            <p>Importance: {{ task.importance }}</p>
+
+                            <span class="priority {{ task.priority|lower }}">
+                                {{ task.priority }} Priority
+                            </span>
+
+                            {% if task.completed %}
+                                <span class="completed">Completed</span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="actions">
+
+                            {% if not task.completed %}
+
+                                <a href="{{ url_for('complete_task', index=loop.index0) }}"
+                                   class="complete-btn">
+                                    Complete
+                                </a>
+
+                            {% endif %}
+
+                            <a href="{{ url_for('delete_task', index=loop.index0) }}"
+                               class="delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">No tasks added yet. Start planning your day!</p>
+
+            {% endif %}
+
+        </section>
+
+        <footer>
+            <p>TaskMind © 2026 | Powered by Intelligent Decision Making</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

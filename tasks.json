@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Prepare for AI exam",
+        "deadline": "2026-12-14",
+        "importance": "High",
+        "completed": true
+    },
+    {
+        "title": "Complete DBMS assignment",
+        "deadline": "2026-12-15",
+        "importance": "High",
+        "completed": false
+    },
+    {
+        "title": "Watch a movie",
+        "deadline": "2026-12-20",
+        "importance": "Low",
+        "completed": false
+    },
+    {
+        "title": "assignments",
+        "deadline": "2026-12-16",
+        "importance": "Medium",
+        "completed": false
+    }
+]
